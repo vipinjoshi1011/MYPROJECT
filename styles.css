@@ -1,0 +1,284 @@
+/* Modern, clean stylesheet for RIVAAZ Production */
+/* Fonts: headings use Playfair Display (added in HTML), body uses Inter */
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  /* refreshed palette */
+  --accent: #b43b2e; /* primary - deep terracotta */
+  --accent-2: #f6dcd8; /* warm tint */
+  --accent-3: #0f6b5d; /* teal accent */
+  --dark: #0f1720;
+  --muted: #6b6b6b;
+  --light-bg: #faf8f6;
+  --cream-bg: #f9f5f0;
+  --card: #ffffff;
+  --glass: rgba(255,255,255,0.6);
+  --ribbon: linear-gradient(90deg,#b43b2e,#8b2b22); /* solid colored ribbon gradient */
+  /* reduced header height for a slimmer ribbon */
+  --header-h: 64px; /* slightly taller as requested */
+}
+
+/* page padding to ensure left/right gaps (prevents left content from being cut on narrow viewports) */
+body{font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color:var(--dark); background:#fbfbfb; -webkit-font-smoothing:antialiased; line-height:1.6;padding-left:1rem;padding-right:1rem;padding-top:calc(var(--header-h) + 8px)}
+main{display:flex;flex-direction:column;align-items:center;width:100%}
+.container{max-width:1100px;margin:0 auto;padding:1.25rem}
+
+/* Header */
+.site-header{position:sticky;top:14px;z-index:60}
+.site-header .container{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.brand-logo{height:46px;width:auto;display:block}
+.brand-text{font-weight:700;color:var(--dark);font-size:1.05rem}
+.nav{display:flex;gap:.5rem;align-items:center}
+.nav a{color:var(--dark);text-decoration:none;padding:.5rem 0.6rem;border-radius:8px;font-weight:600}
+.nav a:hover{background:rgba(0,0,0,0.04)}
+.nav-toggle{display:none}
+
+/* Ribbon header style */
+.site-header.ribbon{position:fixed;left:0;right:0;top:0;height:var(--header-h);background:var(--ribbon);padding:0 1rem;border-radius:0;box-shadow:0 12px 30px rgba(11,18,20,0.06);backdrop-filter:blur(6px);z-index:120}
+.site-header.ribbon .container{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;height:100%}
+.site-header.ribbon .brand-text{color:#fff}
+.site-header.ribbon .nav a{color:rgba(255,255,255,0.95)}
+.site-header.ribbon .nav a:hover{background:rgba(255,255,255,0.06)}
+.site-header.ribbon .nav{margin-left:auto;display:flex;gap:.6rem;align-items:center}
+.site-header.ribbon .brand{flex:0 0 auto;align-items:center}
+
+/* Ensure the logo fits inside the ribbon without overflow */
+.site-header.ribbon .brand-logo{height:calc(var(--header-h) - 18px);max-height:48px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;color:#fff;padding:5.25rem 0 6.5rem;width:100%;display:flex;justify-content:center}
+.hero-slides{position:absolute;inset:0;z-index:0}
+.hero-slides .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 900ms ease-in-out,transform 900ms ease-in-out;transform:scale(1.02)}
+.hero-slides .slide.active{opacity:1;transform:scale(1)}
+.hero-slides{pointer-events:none}
+.hero-inner{position:relative;z-index:2;pointer-events:auto;background:linear-gradient(180deg,rgba(0,0,0,0.28),rgba(0,0,0,0.12));padding:2.25rem;border-radius:12px;backdrop-filter:blur(3px);max-width:780px;margin:0 auto}
+.hero h1{font-family:'Playfair Display',serif;font-weight:600;font-size:2.8rem;margin-bottom:.4rem;color:#fff}
+.tagline{font-size:1.02rem;margin-bottom:1rem;opacity:.95;color:rgba(255,255,255,0.95)}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap}
+
+/* Buttons */
+.btn{display:inline-block;padding:.65rem 1.05rem;border-radius:10px;text-decoration:none;border:1px solid transparent;font-weight:700}
+.btn.primary{background:linear-gradient(90deg,var(--accent),#8b2b22);color:#fff;box-shadow:0 10px 30px rgba(180,59,46,0.12)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.14);color:var(--card)}
+.btn.small{padding:.45rem .8rem;font-size:.95rem}
+
+/* Services / Cards */
+.services .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
+.card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 8px 30px rgba(21,21,21,0.06);transition:transform .28s ease,box-shadow .28s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(21,21,21,0.08)}
+.card img{width:100%;height:170px;object-fit:cover}
+.card h3{padding:.75rem 1rem}
+.card p{padding:0 1rem 1rem;color:var(--muted)}
+
+.section{padding:3rem 1.25rem;width:100%;display:flex;flex-direction:column;align-items:center}
+.lede{color:var(--muted);margin-bottom:1rem;font-size:1.05rem;font-weight:500}
+
+/* Subtle 3D / card lift effect for sections */
+.section{border-radius:14px;box-shadow:0 8px 26px rgba(15,23,32,0.04);transition:transform .28s ease,box-shadow .28s ease;margin:2rem 0;border-top:4px solid var(--accent)}
+.section:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(15,23,32,0.08)}
+.section h2{margin-bottom:1rem;font-size:2.1rem;font-weight:700;color:var(--dark);letter-spacing:-0.5px}
+
+/* Add decorative accent under section headings */
+.section h2::after{content:"";display:block;width:60px;height:3px;background:var(--accent);margin-top:.5rem;border-radius:2px}
+
+/* Section-specific backgrounds */
+#films{background:linear-gradient(135deg,#faf8f6 0%,#f5f1ed 100%)}
+#Offerings\/Packages{background:linear-gradient(135deg,#f9f5f0 0%,#faf8f6 100%)}
+#blogs{background:linear-gradient(135deg,#f8f5f2 0%,#faf8f6 100%)}
+#about{background:linear-gradient(135deg,#fcfbf9 0%,#f9f5f0 100%)}
+#testimonials{background:linear-gradient(135deg,#f5e6e0 0%,#ede8e3 100%)}
+#contact{background:linear-gradient(135deg,#fcfbf9 0%,#f9f5f0 100%)}
+
+.testimonials-section{padding:3rem 1.25rem;margin:2rem 0;border-radius:14px;border-top:4px solid var(--accent);transition:transform .28s ease,box-shadow .28s ease;width:100%;display:flex;flex-direction:column;align-items:center}
+.testimonials-section h3{font-size:2rem;margin-bottom:1.5rem;color:var(--dark);font-weight:700;letter-spacing:-0.5px}
+.testimonials-section h3::after{content:"";display:block;width:60px;height:3px;background:var(--accent);margin-top:.5rem;border-radius:2px}
+.contact-section{padding:3rem 1.25rem;margin:2rem 0;border-radius:14px;border-top:4px solid var(--accent);transition:transform .28s ease,box-shadow .28s ease;width:100%;display:flex;flex-direction:column;align-items:center}
+.contact-section:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(15,23,32,0.08)}
+
+
+/* Blogs */
+.blog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:1.5rem}
+.blog{background:var(--card);padding:1.2rem;border-radius:12px;box-shadow:0 8px 28px rgba(21,21,21,0.07);overflow:hidden;transition:transform .28s ease,box-shadow .28s ease;border-left:4px solid var(--accent)}
+.blog:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(21,21,21,0.1)}
+.blog img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:0.8rem}
+.blog h3{margin-bottom:.4rem;font-size:1.05rem;color:var(--dark);font-weight:700}
+.blog p{color:var(--muted);margin-bottom:.6rem;line-height:1.5;font-size:0.95rem}
+.blog .read{color:var(--accent);font-weight:600;text-decoration:none;transition:color .2s ease;display:inline-flex;align-items:center;gap:.3rem;font-size:0.9rem}
+.blog .read::after{content:"→";transition:transform .2s ease}
+.blog .read:hover{color:var(--accent-3)}
+.blog .read:hover::after{transform:translateX(2px)}
+
+/* Video */
+.video-responsive{position:relative;padding-bottom:56.25%;height:0;overflow:hidden}
+.video-responsive iframe, .video-responsive video{position:absolute;top:0;left:0;width:100%;height:100%}
+
+/* Packages */
+.packages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.package-card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(21,21,21,0.06);display:flex;flex-direction:column;transition:transform .28s ease,box-shadow .28s ease;border-top:4px solid var(--accent)}
+/* Hover effect ONLY when hovering over details/summary */
+.package-card:has(summary:hover){transform:translateY(-6px);box-shadow:0 16px 40px rgba(21,21,21,0.09)}
+.package-card:has(summary:focus-within){transform:translateY(-6px);box-shadow:0 16px 40px rgba(21,21,21,0.09)}
+.package-image{height:160px;background-size:cover;background-position:center}
+.package-body{padding:0.9rem;display:flex;flex-direction:column;gap:.3rem}
+.package-body h3{margin-top:0;font-weight:700;color:var(--dark);font-size:0.95rem}
+.muted{color:var(--muted);font-size:0.85rem}
+summary{cursor:pointer;list-style:none;padding:.4rem .5rem;border-radius:6px;background:rgba(180,59,46,0.04);font-weight:600;color:var(--accent);transition:background .2s ease,transform .2s ease;font-size:0.85rem}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:rgba(180,59,46,0.08);color:#8b2b22;font-weight:700;transform:scale(1.02)}
+.subpackages{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin-top:.4rem}
+.subpkg{background:#fafafa;padding:.6rem;border-radius:8px;border:1px solid #e8e8e8;border-left:3px solid var(--accent);transition:background .2s ease;font-size:0.8rem}
+.subpkg h4{margin:0 0 .3rem 0;font-size:0.85rem;color:var(--dark);font-weight:700}
+.subpkg ul{margin:0;padding-left:1rem;font-size:0.75rem;color:var(--muted);line-height:1.4}
+.subpkg li{margin:0.2rem 0}
+.subpkg:hover{background:#fcfbf9}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gallery-grid img{width:100%;height:220px;object-fit:cover;border-radius:10px}
+
+/* Map and contact */
+.map-wrap{margin:0.6rem 0}
+.map-embed{width:100%;height:260px;border:0;border-radius:12px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.contact-grid{display:grid;grid-template-columns:360px 1fr;gap:2rem;margin-top:2rem;align-items:start}
+input,textarea{width:100%;padding:.8rem;border:2px solid #e6e6e6;border-radius:10px;margin-bottom:.75rem;background:#fff;font-family:Inter,sans-serif;transition:border-color .2s ease}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#fffaf9}
+label{display:block;margin-bottom:.4rem;font-weight:600;color:var(--dark)}
+.contact-details{background:rgba(255,255,255,0.9);padding:2rem;border-radius:14px;box-shadow:0 12px 40px rgba(15,23,32,0.08);border:1px solid rgba(180,59,46,0.1)}
+
+/* Contact section heading */
+.contact-section h2{font-size:2.1rem;margin-bottom:0.75rem;font-weight:700;color:var(--dark);letter-spacing:-0.5px}
+.contact-section h2::after{content:"";display:block;width:60px;height:3px;background:var(--accent);margin-top:.5rem;border-radius:2px}
+.contact-section .lede{font-size:1.05rem;margin-bottom:2rem;margin-top:0;font-weight:500}
+
+/* Contact aside refinements */
+.contact-details h3{margin-top:0;margin-bottom:1rem;font-size:1.3rem;color:var(--accent);font-weight:700}
+.contact-details p{color:var(--muted);line-height:1.6;margin-bottom:0.8rem}
+.contact-details a[href^="mailto"]{display:inline-block;background:var(--accent);color:#fff;padding:.6rem .9rem;border-radius:8px;text-decoration:none;font-weight:700;transition:transform .2s ease,box-shadow .2s ease}
+.contact-details a[href^="mailto"]:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(180,59,46,0.25)}
+.contact-details .map-wrap{margin-top:1.2rem;margin-bottom:1rem}
+.contact-details .open-maps{display:inline-block;margin-top:.4rem;color:var(--accent-3);font-weight:700}
+
+/* Contact form styling */
+#contactForm{background:rgba(255,255,255,0.95);padding:2rem;border-radius:14px;box-shadow:0 12px 40px rgba(15,23,32,0.08);border:1px solid rgba(180,59,46,0.1)}
+#contactForm label{color:var(--dark);font-weight:600}
+#contactForm button{width:100%;padding:.9rem;font-size:1rem;font-weight:700;border:none;cursor:pointer}
+
+/* Social icon links in contact panel */
+.contact-actions{position:relative;margin-top:1.5rem}
+.contact-toggle{background:linear-gradient(90deg,var(--accent),#8b2b22);color:#fff;border-radius:10px;padding:.7rem 1.2rem;border:none;font-weight:700;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 6px 20px rgba(180,59,46,0.15)}
+.contact-toggle:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(180,59,46,0.25)}
+.contact-toggle[aria-expanded="true"]{background:linear-gradient(90deg,#8b2b22,#6b1f18)}
+/* redesigned popup: centered card with big brand-icon buttons */
+.contact-popup{position:absolute;left:50%;transform:translateX(-50%) translateY(8px);bottom:calc(100% + 12px);display:flex;gap:14px;padding:16px;border-radius:14px;background:var(--card);box-shadow:0 20px 60px rgba(15,23,32,0.15);opacity:0;transform-origin:bottom center;transition:opacity .25s ease,transform .25s ease;pointer-events:none;z-index:1000}
+.contact-actions:hover .contact-popup,.contact-actions.open .contact-popup{opacity:1;transform:translateX(-50%) translateY(-8px);pointer-events:auto}
+.contact-popup a.contact-icon{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:0;margin:0;border-radius:50%;width:52px;height:52px;box-shadow:0 8px 24px rgba(15,23,32,0.15);color:#fff;transition:transform .2s ease,box-shadow .2s ease}
+.contact-popup a.contact-icon:hover{transform:scale(1.1);box-shadow:0 12px 32px rgba(15,23,32,0.2)}
+.contact-popup a.contact-icon svg{width:24px;height:24px;display:block}
+
+/* Brand colors for each icon */
+.contact-popup a.contact-icon.icon-wa{background:#25D366}
+.contact-popup a.contact-icon.icon-ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4)}
+.contact-popup a.contact-icon.icon-yt{background:#FF0000}
+.contact-popup a.contact-icon.icon-fb{background:#1877F2}
+
+/* ensure svg paths use currentColor so they become white on colored backgrounds */
+.contact-popup a.contact-icon svg path{fill:currentColor}
+
+/* Make package details visible on hover (keeps summary visible) */
+.package-body details > :not(summary){
+  max-height:0;overflow:hidden;transition:max-height .28s ease;padding-left:.5rem;/* hidden by default */
+  font-style:italic;font-size:0.95rem;color:var(--muted);
+}
+.package-card:hover .package-body details > :not(summary){
+  max-height:800px;padding-top:.5rem;padding-bottom:.5rem
+}
+
+/* Testimonials */
+.testimonials{margin-top:1.25rem;padding:2rem 1.25rem}
+.testimonials h3{margin-bottom:1rem}
+.testimonials-marquee{overflow:hidden;margin-top:1.5rem}
+.testimonials-track{display:flex;gap:1.5rem;align-items:stretch;animation:marquee 25s linear infinite;will-change:transform}
+.testimonial-card{background:var(--card);padding:1.5rem;border-radius:12px;box-shadow:0 10px 30px rgba(21,21,21,0.08);min-width:280px;display:flex;flex-direction:column;gap:.8rem;border-left:4px solid var(--accent);transition:transform .2s ease,box-shadow .2s ease}
+.testimonial-card:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(21,21,21,0.12)}
+.testimonial-avatar{width:60px;height:60px;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 4px 12px rgba(21,21,21,0.12);flex-shrink:0;border:3px solid var(--accent)}
+.testimonial-card p{font-style:italic;margin:0;line-height:1.6;color:var(--dark);flex:1;font-size:0.95rem}
+.testimonial-card cite{display:block;font-weight:700;color:var(--accent);font-style:normal;margin-top:.6rem;font-size:0.95rem}
+
+@keyframes marquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+.testimonials-marquee:hover .testimonials-track{animation-play-state:paused}
+
+/* Ribbon inline testimonials (header) */
+.ribbon-testimonials{display:none}
+.ribbon-track{display:none}
+
+/* ensure brand and nav don't shrink when ribbon is present */
+.site-header.ribbon .brand{flex:0 0 auto}
+.site-header.ribbon .nav{flex:0 0 auto}
+.ribbon-testimonials:hover .ribbon-track{animation-play-state:paused}
+
+@keyframes ribbonMarquee{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+/* make sure header elements align on narrow screens */
+@media(max-width:900px){
+  .ribbon-testimonials{display:none}
+  body{padding-top:calc(var(--header-h) + 6px)}
+  .brand-logo{height:40px}
+}
+
+/* tweak logo size for the slimmer header */
+.brand-logo{height:40px;width:auto}
+
+/* Films carousel */
+.films-carousel{overflow:hidden;margin-top:1rem}
+.films-track{display:flex;gap:12px;overflow:hidden;scroll-behavior:smooth}
+.film-item{flex:0 0 calc((100% - 24px) / 3);max-width:calc((100% - 24px) / 3)}
+.film-item .video-responsive{border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+@media(max-width:900px){
+  .film-item{flex:0 0 100%;max-width:100%}
+}
+
+/* Ensure packages align and stretch equally */
+.packages-grid .package-card{height:100%;display:flex;flex-direction:column}
+.package-card .package-body{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+
+/* small button for package actions */
+.btn.small{padding:.45rem .75rem;font-size:.92rem}
+
+/* Footer */
+.site-footer{padding:2rem 0;border-top:1px solid rgba(0,0,0,0.06);margin-top:3rem}
+.site-footer p{color:var(--muted)}
+
+/* WhatsApp float */
+.whatsapp-float{position:fixed;right:18px;bottom:18px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:1.4rem;box-shadow:0 12px 30px rgba(37,211,102,0.18)}
+
+/* Responsive tweaks */
+@media(max-width:1000px){
+  .container{padding:1rem}
+  .section h2, .testimonials-section h3, .contact-section h2{font-size:1.85rem}
+  .contact-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:800px){
+  .nav{display:none;position:absolute;right:12px;top:72px;background:#fff;border:1px solid #eee;border-radius:8px;padding:.5rem;flex-direction:column}
+  .nav-toggle{display:inline-block;background:transparent;border:0;padding:.5rem;font-size:1.2rem}
+  .hero{padding:3.25rem 0}
+  .hero-inner{padding:1.25rem;border-radius:10px;max-width:100%}
+  .two-col{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:1.5rem}
+  .section{padding:2rem 1.25rem;margin:1.5rem 0}
+  .testimonials-section, .contact-section{padding:2rem 1.25rem;margin:1.5rem 0}
+  .section h2, .testimonials-section h3, .contact-section h2{font-size:1.6rem}
+  .blog-grid, .packages-grid{gap:1.5rem}
+  .testimonial-card{min-width:90vw}
+}
